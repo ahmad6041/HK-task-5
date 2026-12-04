@@ -1,0 +1,566 @@
+/* ==========================================================================
+       1. Design Tokens & Custom Properties
+       ========================================================================== */
+    :root {
+      --navy-950: #051526;
+      --navy-900: #0A2540;
+      --navy-800: #113457;
+
+      --cyan-600: #0077B6;
+      --cyan-500: #0096C7;
+      --cyan-400: #00B4D8;
+      --cyan-100: #E0F7FA;
+      --cyan-50: #F0FAFC;
+
+      --slate-900: #0F172A;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-500: #64748B;
+      --slate-200: #E2E8F0;
+      --slate-100: #F1F5F9;
+      --white: #FFFFFF;
+
+      --emerald-500: #10B981;
+
+      --card-radius: 20px;
+      --card-shadow: 0 22px 45px -12px rgba(10, 37, 64, 0.16), 0 4px 12px -2px rgba(10, 37, 64, 0.06);
+      --card-shadow-hover: 0 28px 55px -12px rgba(10, 37, 64, 0.22), 0 8px 18px -4px rgba(0, 119, 182, 0.12);
+      --transition-fast: 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+      --transition-smooth: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* ==========================================================================
+       2. Reset & Viewport Centering (Flexbox)
+       ========================================================================== */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      width: 100%;
+      min-height: 100vh;
+      overflow-x: hidden;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: var(--slate-900);
+      background-color: var(--slate-100);
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(0, 180, 216, 0.12) 0%, transparent 40%),
+        radial-gradient(circle at 85% 85%, rgba(10, 37, 64, 0.1) 0%, transparent 45%);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .viewport-center {
+      min-height: 100vh;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+    }
+
+    /* ==========================================================================
+       3. Bonus: Subtle Page-Load Entrance Animation
+       ========================================================================== */
+    @keyframes cardEntrance {
+      0% {
+        opacity: 0;
+        transform: translateY(24px) scale(0.97);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes statusPulse {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.5);
+      }
+      50% {
+        box-shadow: 0 0 0 6px rgba(16, 185, 129, 0);
+      }
+    }
+
+    /* ==========================================================================
+       4. Profile Card Container & Decorative Banner
+       ========================================================================== */
+    .profile-card {
+      width: 100%;
+      max-width: 400px;
+      background-color: var(--white);
+      border-radius: var(--card-radius);
+      box-shadow: var(--card-shadow);
+      border: 1px solid rgba(226, 232, 240, 0.95);
+      overflow: hidden;
+      animation: cardEntrance 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+      transition: transform var(--transition-smooth), box-shadow var(--transition-smooth);
+    }
+
+    .profile-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--card-shadow-hover);
+    }
+
+    /* Deep Navy & Cyan Header Banner */
+    .card-banner {
+      position: relative;
+      height: 122px;
+      background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-900) 55%, var(--cyan-600) 100%);
+      overflow: hidden;
+    }
+
+    /* Subtle Geometric Accent Rings in Banner */
+    .card-banner::before,
+    .card-banner::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .card-banner::before {
+      width: 165px;
+      height: 165px;
+      top: -65px;
+      right: -35px;
+      background: radial-gradient(circle, rgba(0, 180, 216, 0.32) 0%, transparent 70%);
+    }
+
+    .card-banner::after {
+      width: 120px;
+      height: 120px;
+      bottom: -55px;
+      left: -25px;
+      border: 1.5px solid rgba(255, 255, 255, 0.1);
+    }
+
+    /* Top Right Availability Pill inside Banner */
+    .availability-tag {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.3rem 0.72rem;
+      border-radius: 999px;
+      background-color: rgba(5, 21, 38, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      color: var(--white);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .availability-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--emerald-500);
+      animation: statusPulse 2s infinite;
+    }
+
+    /* ==========================================================================
+       5. Profile Image (Crisp Inline SVG Avatar with Double-Ring Glow)
+       ========================================================================== */
+    .card-body {
+      padding: 0 1.75rem 1.85rem;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .avatar-wrapper {
+      position: relative;
+      width: 108px;
+      height: 108px;
+      margin-top: -54px;
+      margin-bottom: 1rem;
+      border-radius: 50%;
+      padding: 4px;
+      background: linear-gradient(135deg, var(--cyan-400), var(--cyan-600), var(--navy-900));
+      box-shadow: 0 10px 24px rgba(10, 37, 64, 0.2), 0 0 0 4px rgba(0, 180, 216, 0.14);
+      transition: transform var(--transition-smooth), box-shadow var(--transition-smooth);
+    }
+
+    .profile-card:hover .avatar-wrapper {
+      transform: scale(1.03);
+      box-shadow: 0 14px 28px rgba(10, 37, 64, 0.24), 0 0 0 6px rgba(0, 180, 216, 0.2);
+    }
+
+    .avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background-color: var(--white);
+      padding: 3px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .avatar-svg {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      display: block;
+    }
+
+    /* Online Status Indicator Badge on Avatar */
+    .online-badge {
+      position: absolute;
+      bottom: 5px;
+      right: 5px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background-color: var(--emerald-500);
+      border: 3px solid var(--white);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+    }
+
+    /* ==========================================================================
+       6. Personal Information Typography
+       ========================================================================== */
+    .profile-name {
+      font-size: 1.48rem;
+      font-weight: 800;
+      color: var(--navy-900);
+      letter-spacing: -0.025em;
+      line-height: 1.25;
+      margin-bottom: 0.28rem;
+    }
+
+    .profile-role {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--cyan-600);
+      margin-bottom: 0.55rem;
+    }
+
+    .location-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.24rem 0.72rem;
+      border-radius: 999px;
+      background-color: var(--slate-100);
+      color: var(--slate-600);
+      font-size: 0.78rem;
+      font-weight: 500;
+      margin-bottom: 1rem;
+    }
+
+    .location-pill svg {
+      color: var(--cyan-600);
+      flex-shrink: 0;
+    }
+
+    .profile-bio {
+      font-size: 0.9rem;
+      color: var(--slate-600);
+      line-height: 1.6;
+      margin-bottom: 1.35rem;
+    }
+
+    /* ==========================================================================
+       7. Skills Section (Flexbox Wrap Interactive Badges)
+       ========================================================================== */
+    .skills-section {
+      width: 100%;
+      padding-top: 1.15rem;
+      border-top: 1px solid var(--slate-200);
+      margin-bottom: 1.35rem;
+    }
+
+    .section-label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--slate-500);
+      margin-bottom: 0.75rem;
+    }
+
+    .skills-list {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .skill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.38rem 0.78rem;
+      border-radius: 999px;
+      background-color: var(--cyan-50);
+      border: 1px solid rgba(0, 180, 216, 0.28);
+      color: var(--navy-900);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: default;
+      transition: transform var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .skill-badge::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--cyan-500);
+      transition: background-color var(--transition-fast);
+    }
+
+    .skill-badge:hover {
+      transform: translateY(-2px);
+      background-color: var(--navy-900);
+      border-color: var(--navy-900);
+      color: var(--white);
+      box-shadow: 0 6px 14px rgba(10, 37, 64, 0.16);
+    }
+
+    .skill-badge:hover::before {
+      background-color: var(--cyan-400);
+    }
+
+    /* ==========================================================================
+       8. Social Media Links (Flexbox Row + Elevation Hover)
+       ========================================================================== */
+    .social-links {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.85rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .social-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background-color: var(--slate-100);
+      border: 1px solid var(--slate-200);
+      color: var(--navy-900);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: transform var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .social-btn:hover,
+    .social-btn:focus-visible {
+      transform: translateY(-3px);
+      background: linear-gradient(135deg, var(--navy-900), var(--cyan-600));
+      border-color: transparent;
+      color: var(--white);
+      box-shadow: 0 10px 20px -4px rgba(0, 119, 182, 0.35);
+      outline: none;
+    }
+
+    /* ==========================================================================
+       9. Bonus Challenge: "View Profile" Button + Pure CSS Expandable Drawer
+       ========================================================================== */
+    .profile-toggle-input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .view-profile-btn {
+      position: relative;
+      width: 100%;
+      padding: 0.85rem 1.4rem;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--navy-900) 0%, var(--cyan-600) 100%);
+      color: var(--white);
+      font-size: 0.92rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      cursor: pointer;
+      overflow: hidden;
+      user-select: none;
+      box-shadow: 0 10px 22px -6px rgba(0, 119, 182, 0.42);
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    /* Sliding Sheen Highlight Effect on Hover */
+    .view-profile-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 65%;
+      height: 100%;
+      background: linear-gradient(
+        115deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.28) 50%,
+        transparent 100%
+      );
+      transition: left 0.55s ease;
+    }
+
+    .view-profile-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px -6px rgba(0, 119, 182, 0.52);
+    }
+
+    .view-profile-btn:hover::before {
+      left: 135%;
+    }
+
+    .view-profile-btn:active {
+      transform: translateY(0);
+    }
+
+    .profile-toggle-input:focus-visible + .view-profile-btn {
+      outline: 3px solid var(--cyan-400);
+      outline-offset: 2px;
+    }
+
+    .btn-arrow {
+      width: 17px;
+      height: 17px;
+      transition: transform var(--transition-fast);
+    }
+
+    .view-profile-btn:hover .btn-arrow {
+      transform: translateX(4px);
+    }
+
+    .btn-text-hide {
+      display: none;
+    }
+
+    /* Pure CSS Checked State: Swap Label Text & Rotate Arrow */
+    .profile-toggle-input:checked + .view-profile-btn .btn-text-view {
+      display: none;
+    }
+
+    .profile-toggle-input:checked + .view-profile-btn .btn-text-hide {
+      display: inline;
+    }
+
+    .profile-toggle-input:checked + .view-profile-btn .btn-arrow {
+      transform: rotate(90deg);
+    }
+
+    /* Expandable Quick Highlights Drawer (Pure CSS Accordion) */
+    .profile-details-drawer {
+      width: 100%;
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease, margin-top 0.3s ease;
+    }
+
+    .profile-toggle-input:checked ~ .profile-details-drawer {
+      max-height: 220px;
+      opacity: 1;
+      margin-top: 1.15rem;
+    }
+
+    .stats-grid {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.6rem;
+      padding: 0.95rem 0.85rem;
+      border-radius: 14px;
+      background-color: var(--slate-100);
+      border: 1px solid var(--slate-200);
+    }
+
+    .stat-item {
+      flex: 1;
+      text-align: center;
+    }
+
+    .stat-item:not(:last-child) {
+      border-right: 1px solid var(--slate-200);
+    }
+
+    .stat-value {
+      display: block;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--navy-900);
+      line-height: 1.25;
+    }
+
+    .stat-label {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--slate-500);
+      margin-top: 0.15rem;
+    }
+
+    .drawer-note {
+      margin-top: 0.75rem;
+      font-size: 0.78rem;
+      color: var(--slate-600);
+      background-color: var(--cyan-50);
+      border: 1px solid rgba(0, 180, 216, 0.22);
+      border-radius: 10px;
+      padding: 0.6rem 0.75rem;
+    }
+
+    /* ==========================================================================
+       10. Responsive Design for Small Mobile Screens (< 420px)
+       ========================================================================== */
+    @media (max-width: 420px) {
+      .viewport-center {
+        padding: 1.25rem 0.85rem;
+      }
+
+      .card-banner {
+        height: 108px;
+      }
+
+      .card-body {
+        padding: 0 1.25rem 1.5rem;
+      }
+
+      .avatar-wrapper {
+        width: 96px;
+        height: 96px;
+        margin-top: -48px;
+      }
+
+      .profile-name {
+        font-size: 1.32rem;
+      }
+
+      .profile-role {
+        font-size: 0.85rem;
+      }
+
+      .profile-bio {
+        font-size: 0.86rem;
+      }
+
+      .skill-badge {
+        font-size: 0.74rem;
+        padding: 0.34rem 0.68rem;
+      }
+    }
